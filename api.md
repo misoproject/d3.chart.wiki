@@ -65,3 +65,32 @@ chart.layer({
 });
 ```
 Note you can only retrieve the chart from the layer, not from any selection that could possibly live within a chart's DOM tree.
+
+<hr>
+### `<instance>.on(name, callback, context)`
+
+**Description:**
+
+Binds a callback to the chart instance for a specific event `name`. Optionally can provide a context in which the callback be executed. By default, the context will be that of the chart instance.
+
+**Parameters:**
+
+* `name` - Name of the event to bind to
+* `callback` - The callback to execute when that event triggers
+* `context` - The context in which the callback will be executed. Optional.
+
+**Uses:**
+
+Example:
+
+```javascript
+var chart = d3.select("#vis")
+	.append("svg")
+	.chart("MyChart");
+	
+chart.on("SomeEvent", function(arg1, arg2) {
+  //react to said event
+});
+
+chart.trigger("SomeEvent", 12, 14);
+```
