@@ -4,6 +4,7 @@
 
 * [[d3.chart|api#d3chartname-options]]
 * [[&lt;selection&gt;.chart|api#selectionchartname]]
+* [[&lt;instance&gt;.trigger|api#instancetriggername]]
 * [[&lt;instance&gt;.on|api#instanceonname-callback-context]]
 * [[&lt;instance&gt;.once|api#instanceoncename-callback-context]]
 
@@ -69,6 +70,39 @@ chart.layer({
 Note you can only retrieve the chart from the layer, not from any selection that could possibly live within a chart's DOM tree.
 
 <hr>
+
+### `<instance>.trigger(name)`
+
+**Description:**
+
+Used to trigger an event on a chart. At least the `name` of the event is required. Any arguments passed after the `name` parameter will be passed to the callback.
+
+**Parameters:**
+
+* `name` - <string> Name of event to trigger.
+
+**Uses:**
+
+For example:
+
+```javascript
+var chart = d3.select("#vis")
+	.append("svg")
+	.chart("MyChart");
+
+chart.on("AnEvent", function() {
+  // react to said event
+});	
+chart.on("SomeEvent", function(arg1, arg2) {
+  //react to said event
+});
+
+chart.trigger("AnEvent");
+chart.trigger("SomeEvent", 12, 14);
+```
+
+<hr>
+
 ### `<instance>.on(name, callback, context)`
 
 **Description:**
@@ -77,9 +111,9 @@ Binds a callback to the chart instance for a specific event `name`. Optionally c
 
 **Parameters:**
 
-* `name` - Name of the event to bind to
-* `callback` - The callback to execute when that event triggers
-* `context` - The context in which the callback will be executed. Optional.
+* `name` - <string>  Name of the event to bind to
+* `callback` - <function> The callback to execute when that event triggers
+* `context` - <object> The context in which the callback will be executed. Optional.
 
 **Uses:**
 
@@ -106,9 +140,9 @@ Binds a callback to the chart instance for a specific event `name`. This callbac
 
 **Parameters:**
 
-* `name` - Name of the event to bind to
-* `callback` - The callback to execute when that event triggers
-* `context` - The context in which the callback will be executed. Optional.
+* `name` - <string> Name of the event to bind to
+* `callback` - <function> The callback to execute when that event triggers
+* `context` - <object> The context in which the callback will be executed. Optional.
 
 **Uses:**
 
@@ -128,4 +162,6 @@ chart.trigger("SomeEvent", 12, 14); // => 12,14
 chart.trigger("SomeEvent", 20, 34); // nothing happens.
 ```
 <hr>
+
+
 
