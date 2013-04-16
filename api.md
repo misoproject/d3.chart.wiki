@@ -2,8 +2,16 @@
 
 ### Chart
 
+#### Creation: 
+
 * [[d3.chart|api#d3chartname-options]]
+
+#### Instantiation:
+
 * [[&lt;selection&gt;.chart|api#selectionchartname]]
+
+#### Instance methods:
+
 * [[&lt;instance&gt;.trigger|api#instancetriggername]]
 * [[&lt;instance&gt;.on|api#instanceonname-callback-context]]
 * [[&lt;instance&gt;.once|api#instanceoncename-callback-context]]
