@@ -13,7 +13,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 
 ### Getting Started
 
-* [Installation](wiki/overview)
+* [Installation](wiki/installation)
 
 ### API Reference
 
@@ -32,7 +32,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 	* [Adding](wiki/layers-adding)
 * Events:
   * [Lifecycle Events](wiki/lifecycle-events)
-  * [Chart Events](wiki/lifecycle-events)
+  * [Chart Events](wiki/chart-events)
 * [Examples](wiki/examples)
 
 ### Contribution
