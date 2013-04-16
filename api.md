@@ -16,6 +16,7 @@
 * [[&lt;instance&gt;.on|api#instanceonname-callback-context]]
 * [[&lt;instance&gt;.once|api#instanceoncename-callback-context]]
 * [[&lt;instance&gt;.off|api#instanceoffname-callback-context]]
+* [[&lt;instance&gt;.layer|api#instancelayername-selection-options]]
 
 <hr>
 #### `d3.chart(name, options)`
@@ -256,4 +257,72 @@ chart.off("AnEvent", undefined, context);   //unbinds AnEvent
 chart.off(undefined, callback, context);   //unbinds both AnEvent and SomeEvent
 ```
 
+### `<instance>.layer(name, selection, options)`
 
+**Description:**
+
+Defines a new layer on a chart or returns a reference to the selection corresponding to a layer by a specific name.
+
+**Parameters:**
+
+* `name` - <string> Name of event to unbind. Optional.
+* `selection` - <selection> The d3 selection that will be made into a layer.
+* `options` - <object> The specific options available during layer creation:
+  * `events` - <object> An object specifying [lifecycle events](wiki/lifecycle-events). Keys are the event names and the values are the callbacks.
+  * `dataBind` - <function> The function that sets up the selection and binds the data using the d3 `.data()` function. Must return that binding. Takes one argument which is the `data` that `draw` was called with, transformed if the `transform` method was defined. The context of the dataBind method is the selection of the layer.
+  * `insert` - <function> The function that gets called once the d3 `.enter()` method is executed. Note that happens internally. The context of the insert function is the entered selection.
+
+**Uses:**
+
+1. To create a new layer:
+
+```javascript
+
+d3.chart("MyChart", {
+  initialize: function() {
+
+    // define a selection that will be used
+    // to display our rects
+    var barArea = this.base.append("g")
+      .classed("bars", true);
+
+    // create a new layer on the chart    
+    this.layer("bars", barArea, {
+      events: {
+
+        // when new data enters, set its x attribute
+        // according to the value of the datum.
+        "enter" : function() {
+          return this.attr("x", function(d) { 
+            return d.value; 
+          });
+        }
+      },
+      dataBind: function(data) {
+        // return a selection & data binding
+        return this.selectAll("rect")
+          .data(data);
+      },
+      insert: function() {
+        // once the selection has been entered, append
+        // the appropriate elements. Note we are not actually
+        // setting the data-driven attributes here - those happen
+        // on the enter event.
+        return this.append("rect");
+      }
+    });
+  }
+});
+```
+
+2. To return a layer:
+
+```javascript
+var chart = d3.select("#vis")
+  .append("svg")
+  .chart("MyChart");
+  
+var barLayer = chart.layer("bars");
+```
+
+This is most useful when extending the chart to include custom or additional functionality.
