@@ -4,6 +4,8 @@
 
 * [[d3.chart|api#d3chartname-options]]
 * [[&lt;selection&gt;.chart|api#selectionchartname]]
+* [[&lt;instance&gt;.on|api#instanceonname-callback-context]]
+* [[&lt;instance&gt;.once|api#instanceoncename-callback-context]]
 
 <hr>
 #### `d3.chart(name, options)`
@@ -94,3 +96,36 @@ chart.on("SomeEvent", function(arg1, arg2) {
 
 chart.trigger("SomeEvent", 12, 14);
 ```
+<hr>
+
+### `<instance>.once(name, callback, context)`
+
+**Description:**
+
+Binds a callback to the chart instance for a specific event `name`. This callback will only execute once. Optionally can provide a context in which the callback be executed. By default, the context will be that of the chart instance.
+
+**Parameters:**
+
+* `name` - Name of the event to bind to
+* `callback` - The callback to execute when that event triggers
+* `context` - The context in which the callback will be executed. Optional.
+
+**Uses:**
+
+Example:
+
+```javascript
+var chart = d3.select("#vis")
+	.append("svg")
+	.chart("MyChart");
+	
+chart.once("SomeEvent", function(arg1, arg2) {
+  //react to said event
+  console.log(arg1, arg2);
+});
+
+chart.trigger("SomeEvent", 12, 14); // => 12,14
+chart.trigger("SomeEvent", 20, 34); // nothing happens.
+```
+<hr>
+
