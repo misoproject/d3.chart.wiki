@@ -2,8 +2,8 @@
 
 ### Chart
 
-[[d3.chart|api#d3chartname-options]]
-
+* [[d3.chart|api#d3chartname-options]]
+* [[&lt;selection&gt;.chart|api#selectionchartname]]
 
 <hr>
 #### `d3.chart(name, options)`
