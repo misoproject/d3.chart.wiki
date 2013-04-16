@@ -1,4 +1,4 @@
-# d3.chart
+## d3.chart
 
 d3.chart is a small [d3.js](http://d3js.org) framework aimed to provide a way to write reusable charts. More specifically it offers a structure and set of patterns that encourage:
 
