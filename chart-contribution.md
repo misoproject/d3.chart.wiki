@@ -1,1 +1,1 @@
-# Chart Contribution Guidelines
+## Chart Contribution Guidelines

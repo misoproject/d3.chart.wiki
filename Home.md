@@ -38,6 +38,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 ### Contribution
 
 * [Development Environment Setup](wiki/dev)
+* [Running/Writing Tests](wiki/tests)
 * [Chart Contribution Guidelines](wiki/chart-contribution)
 
 ### Existing Charts
