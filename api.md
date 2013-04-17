@@ -6,9 +6,17 @@
 
 * [[d3.chart|api#d3chartname-options]]
 
+#### Extension
+
+* [[d3.chart|api#d3chartnameextendname-protoprops-staticprops]]
+
 #### Instantiation:
 
 * [[&lt;selection&gt;.chart|api#selectionchartname]]
+
+#### Instance properties:
+
+* [[&lt;instance&gt;.mixin|api#instancebase]]
 
 #### Instance methods:
 
@@ -17,6 +25,9 @@
 * [[&lt;instance&gt;.once|api#instanceoncename-callback-context]]
 * [[&lt;instance&gt;.off|api#instanceoffname-callback-context]]
 * [[&lt;instance&gt;.layer|api#instancelayername-selection-options]]
+* [[&lt;instance&gt;.draw|api#instancedrawdata]]
+* [[&lt;instance&gt;.transform|api#instancetransformdata]]
+* [[&lt;instance&gt;.mixin|api#instancemixinselection-charttype]]
 
 <hr>
 #### `d3.chart(name, options)`
@@ -43,6 +54,42 @@ d3.chart('MyChartType', {
 ```
 
 <hr>
+
+### `d3.chart(chartType).extend(name, protoProps, staticProps)`
+
+**Description:**
+
+Allows the extension of an existing d3.chart of `chartType` type.
+
+**Parameters:**
+
+* `name` - <string> The new chart type name of the extended chart. For example, when extending a `BarChart`, one may want to add hoverable behavior to the bars. An appropriate name would then be: `HoverableBarChart`.
+* `protoProps` - <object> A set of properties/methods that will be added to each instance of the chart.
+* `staticProps` - <object> A set of properties/methods that will be added to the constructor of the chart, but not each instance.
+
+**Uses:**
+
+Example:
+
+```javascript
+
+// define a new chart type:
+d3.chart("MyChart", {});
+
+// extend it:
+d3.chart("MyChart").extend("MyExtendedChart", {
+ hoverable: function() {}
+});
+
+// create an extended chart type instance:
+var chart = d3.select("#vis")
+  .append("svg")
+  .chart("MyExtendedChart")
+  .hoverable(); // method is now available.
+```
+
+<hr>
+
 #### `<selection>.chart(name)`
 
 **Description:**
@@ -79,6 +126,25 @@ chart.layer({
 ```
 Note you can only retrieve the chart from the layer, not from any selection that could possibly live within a chart's DOM tree.
 
+<hr>
+
+### `<instance>.base`
+
+**Description:**
+
+The highest level selection from which a chart was created.
+
+**Uses:**
+
+For example:
+
+```javascript
+var selection = d3.select("#vis")
+  .append("svg");
+
+var chart = selection.chart("MyChart");
+// Note: (chart.base == selection) is true.
+```
 <hr>
 
 ### `<instance>.trigger(name)`
@@ -257,6 +323,8 @@ chart.off("AnEvent", undefined, context);   //unbinds AnEvent
 chart.off(undefined, callback, context);   //unbinds both AnEvent and SomeEvent
 ```
 
+<hr>
+
 ### `<instance>.layer(name, selection, options)`
 
 **Description:**
@@ -326,3 +394,106 @@ var barLayer = chart.layer("bars");
 ```
 
 This is most useful when extending the chart to include custom or additional functionality.
+
+<hr>
+
+### `<instance>.draw(data)`
+
+**Descripion:**
+
+Causes the chart to draw all its layers as well as any layers defined in mixins. Note that this is the only way to pass data to the chart - through the `draw` method.
+
+**Parameters:**
+
+* `data` - The data that should be drawn. Note that if a `transform` method was defined for the data, it will be first passed through that `transform` before it is handed off to the layers. The `dataBind` methods of each layer will recieve the transformed data.
+
+**Uses:**
+
+Example:
+
+```javascript
+var chart = d3.select("#vis")
+	.append("svg")
+	.chart("MyChart");
+	
+var data = [1,2,3,4];
+chart.draw(data);
+```
+
+<hr>
+
+### `<instance>.transform(data)`
+
+**Description:**
+
+Transforms the data into a format that is expected by the layers. By default the `transform` method just passes the original data thrgouh. Define the `transform` method as a part of the chart definition.
+
+*Note you will most likely never call this method directly, but rather define it during chart definition. Nonetheless it is a method that is availabe on the instance.*
+
+**Parameters:**
+
+* `data` - The data to transform.
+
+**Uses:**
+
+```javascript
+d3.chart("MyChart", {
+  transform: function(data) {
+    return data.values;
+  }
+});
+
+var chart = d3.select("#vis")
+  .append("svg")
+  .chart("MyChart");
+  
+chart.transform({ values : [1,2,3] }); // results in [1,2,3].
+```
+
+<hr>
+
+### `<instance>.mixin(selection, chartType)`
+
+**Description:**
+
+Allows adding an instance of a chart onto an instance of another. See an example of the [whacky chord/bar chart](TODO://linktomike's whacky bar/chord chart.) The `mixin` approach affords two things:
+
+* It allows tying together of charts that are driven by the same data
+* It superimposes charts on top of each other - sharing the same `base` but separating their functionality. Note it is up to you to pass on a `selection` that is derived off of the base of the chart being mixed into. See example below.
+
+**Parameters:**
+
+* `selection` - <selection> The d3 selection that will be used to create the new chart type.
+* `chartType` - <string> The name of the chart type that will be initilized.
+
+**Uses:**
+
+For example if you have pie charts and barcharts that are each drawn for a value, if you want to superimpose them on top of each other.
+
+*Note that both charts must work with the same data. When callilng the `draw` method of the chart into which a secondary chart is mixed in, the `draw` methods of the mixed in chart will be called with the same `data` passed to the first chart's `draw`.
+
+For example:
+
+```javascript
+
+// Define your chart types
+d3.chart("MyChart", {});
+d3.chart("MyOtherChart", {});
+
+// Create the first chart
+var chart1 = d3.select("#vis")
+  .append("svg")
+  .chart("MyChart");
+  
+// Mix into the first chart a new instance
+// of the other chart. Note we are using the original `base`
+// of the first chart and adding a region to it that is specific
+// to the new chart. This is not required - it can be a new selection.
+chart1.mixin(chart1.base.append("g"), "MyOtherChart");
+```
+
+
+
+
+
+
