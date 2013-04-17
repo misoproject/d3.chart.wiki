@@ -16,7 +16,7 @@
 
 #### Instance properties:
 
-* [[&lt;instance&gt;.mixin|api#instancebase]]
+* [[&lt;instance&gt;.base|api#instancebase]]
 
 #### Instance methods:
 
