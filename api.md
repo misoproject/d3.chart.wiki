@@ -8,7 +8,7 @@
 
 #### Extension
 
-* [[d3.chart|api#d3chartnameextendname-protoprops-staticprops]]
+* [[d3.chart(chartType).extend|api#d3chartnameextendname-protoprops-staticprops]]
 
 #### Instantiation:
 
