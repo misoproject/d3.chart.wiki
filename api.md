@@ -29,7 +29,29 @@
 * [[&lt;instance&gt;.transform|api#instancetransformdata]]
 * [[&lt;instance&gt;.mixin|api#instancemixinselection-charttype]]
 
+### Layer
+
+#### Creation
+
+* [[&lt;selection&gt;.layer|api#selectionlayeroptions]]
+
+#### Instance Properties:
+
+* [[&lt;instance&gt;.base|api#instancebase]]
+
+#### Instance Methods:
+
+* [[&lt;instance&gt;.draw|api#instancedraw]]
+* [[&lt;instance&gt;.chart|api#instancechart]]
+* [[&lt;instance&gt;.on|api#instanceoneventname-handler]]
+* [[&lt;instance&gt;.off|api#instanceoffeventname-handler]]
+* [[&lt;instance&gt;.dataBind|api#instancedatabinddata]]
+* [[&lt;instance&gt;.insert|api#instanceinsert]]
+
 <hr>
+
+## Chart
+
 #### `d3.chart(name, options)`
 
 **Description:**
@@ -492,8 +514,273 @@ var chart1 = d3.select("#vis")
 chart1.mixin(chart1.base.append("g"), "MyOtherChart");
 ```
 
+<hr>
 
+## Layer
 
+Layers can exist without a chart, but are recommended as key construct of chart definition. 
+
+### `<selection>.layer(options)`
+
+**Description:**
+
+Creates a new from a d3.selection.
+
+**Parameters:**
+
+* `options` - <object> The specific options available during layer creation. See [[&lt;chart_instance&gt;.layer|api#instancelayername-selection-options]] for a description of the `options` parameter.
+
+**Uses:**
+
+Example:
+
+```javascript
+// define a layer
+var layer = d3.select("#vis")
+  .append("svg")
+  .layer({
+    dataBind: function(data){
+      return this.selectAll("rect")
+        .data(data);
+    },
+    insert: function() {
+      return this.append("rect");
+    }
+  });
+
+// render the layer  
+layer.draw([1,2,3]);
+```
+
+<hr>
+
+### `<instance>.base`
+
+**Description:**
+
+The d3 selection onto which the layer was created.
+
+**Uses:**
+
+For example:
+
+```javascript
+// define a layer
+var layerBase = d3.select("#vis")
+  .append("svg");
+var layer = layerBase
+  .layer({
+    dataBind: function(data){
+      return this.selectAll("rect")
+        .data(data);
+    },
+    insert: function() {
+      return this.append("rect");
+    }
+  });
+
+// At this point layer.base === layerBase.
+```
+
+<hr>
+
+### `<instance>.draw(data)`
+
+**Description:**
+
+Allows directly drawing a layer. Note that if your layer is defined as part of a chart, when you call the chart instance's `draw` method, it will automatically call the `draw` method of all its layers. 
+
+**Parameters:**
+
+* `data` - The data based on which to draw the layer.
+
+**Uses:**
+
+For example:
+
+```javascript
+// define a layer
+var layer = d3.select("#vis")
+  .append("svg")
+  .layer({
+    dataBind: function(data){
+      return this.selectAll("rect")
+        .data(data);
+    },
+    insert: function() {
+      return this.append("rect");
+    }
+  });
+
+// render the layer  
+layer.draw([1,2,3]);
+```
+
+<hr>
+
+### `<instance>.chart()`
+
+**Description:**
+
+Returns the chart with which the layer is associated. This is most useful inside of the dataBind method where the default context is set to the layer selection (on which you can call this `chart` method.) See example for more details.
+
+**Uses:**
+
+For example:
+
+```javascript
+
+d3.chart("MyChart", {
+  initialize: function() {
+	// example of needing to define values on the chart
+	// instance that then may need to be accessible 
+    this.prop = 12;
+    
+    // create a new layer called "test" that will live in a "g"
+    // element right off of the base of this chart.
+    this.layer("test", this.base.append("g"), {
+      dataBind: function(data) {
+      
+        // retrieve the chart instance so that you can
+        // then get the prop value we defined above.
+        var chart = this.chart();
+        return this.selectAll("rect")
+          .data(data * chart.prop); // presumably do something more meaningful.
+      },
+      insert:function() {
+        return this.append("rect");
+      }
+    });
+  }
+});
+```
+<hr>
+
+### `<instance>.on(eventName, handler)`
+
+**Description:**
+
+Allows binding of callbacks to lifecycle events. Note that you can **only** bind to the lifecycle events of a layer, NOT any random event. The intent is to use the high level chart as the event bus, but to allow binding more directly to lifecycle events on the layers for the purpose of extension. 
+
+*Note you can also bind to events when defining a layer by using the `events` property in the `options` parameter.
+
+**Parameters:**
+
+* `eventName` - <string> The name of the lifecycle event to bind to. Allowed events are: `enter`, `update`, `exit`, `enter:transition`, `update:transition` and `exit:transition`.
+* `handler` - <function> The callback to execute when the event type is trigered. Note that you can't directly overwrite the context of this handler. It's important that the context be set by the binding because it is going to be the selection upon which you would operate.
+
+**Uses:**
+
+Example:
+
+```javascript
+d3.chart("MyChart", {
+  initialize: function() {
+  
+    // define a new test layer
+    var layer = this.layer("layer1", this.base.append("g"), {
+      dataBind: function(data) {
+        return this.selectAll("rect")
+          .data(data);
+      },
+      insert: function() {
+        return this.append("rect");
+      }
+    });
+    
+    // bind to the layer's enter event the setting of the actual
+    // position related attribute.
+    layer.on("enter", function() {
+      return this.attr("x", function(d) {
+        return d.x;
+      });
+    });
+  }
+});
+```
+
+### `<instance>.off(eventName, handler)`
+
+**Description:**
+
+Allows for unbinding from a lifecycle event.
+
+**Parameters:**
+
+* `eventName` - <string> The event from which to unbind.
+* `handler` - <string> The specific handler to unbind. Optional.
+
+**Uses:**
+
+For example:
+
+```d3.chart("MyChart", {
+  initialize: function() {
+    // define a new test layer
+    var layer = this.layer("layer1", this.base.append("g"), {
+      dataBind: function(data) {
+        return this.selectAll("rect")
+          .data(data);
+      },
+      insert: function() {
+        return this.append("rect");
+      }
+    });
+    
+    // by default, make the layer elements
+    // hoverable
+    layer.on("enter", this.hoverable);
+  },
+  
+  // make an entered selection hoverable by just
+  // appending the 'selected' classname to it when
+  // it is hovered.
+  hoverable: function() {
+    var self = this;
+    this.on("mouseover", function() {
+      self.classed("selected", true);
+    })
+    .off("mouseout", function() {
+       self.classed("selected", false);
+    });
+    
+  },
+  
+  // removes the hoverable behavior by turning off the specific
+  // enter callback that enabled it.
+  unhoverify: function() {
+    this.layer("layer1").off("enter", this.hoveralble)
+  }
+});
+```
+
+### `<instance>.dataBind(data)`
+
+**Description:**
+
+The layer functionality that selects the appropriate elements onto which data will be bound, and binds the data. It returns that data-bound selection.
+
+*Note you will never need to call this method directly. It is invoked as part of the `draw` call.*
+
+**Parameters:**
+
+* `data` - The data being bound.
+
+**Uses:**
+
+See layer creation to see how `dataBind` is defined. Because it is not to be called directly, no example is provided.
+
+### `<instance>.insert()`
+
+**Description:**
+
+The layer functionality that will be called on each entered element from the bound data via `dataBind`.
+
+*Note you will never need to call this method directly. It is invoked as part of the `draw` call.*
+
+**Uses:**
+
+See layer creation to see how `insert` is defined. Because it is not to be called directly, no example is provided.
 
 
 
