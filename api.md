@@ -699,6 +699,8 @@ d3.chart("MyChart", {
 });
 ```
 
+<hr>
+
 ### `<instance>.off(eventName, handler)`
 
 **Description:**
@@ -714,7 +716,8 @@ Allows for unbinding from a lifecycle event.
 
 For example:
 
-```d3.chart("MyChart", {
+```javascript
+d3.chart("MyChart", {
   initialize: function() {
     // define a new test layer
     var layer = this.layer("layer1", this.base.append("g"), {
@@ -754,6 +757,8 @@ For example:
 });
 ```
 
+<hr>
+
 ### `<instance>.dataBind(data)`
 
 **Description:**
@@ -769,6 +774,8 @@ The layer functionality that selects the appropriate elements onto which data wi
 **Uses:**
 
 See layer creation to see how `dataBind` is defined. Because it is not to be called directly, no example is provided.
+
+<hr>
 
 ### `<instance>.insert()`
 
