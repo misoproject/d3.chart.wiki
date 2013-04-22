@@ -85,6 +85,7 @@ Let's break down some of the common patterns we've just encountered:
   ```
 
 1. We define what should happen for each element when it enters. This breaks into two parts:
+  
   * The declaration that is **not** tied to the data:
 
     ```javascript
