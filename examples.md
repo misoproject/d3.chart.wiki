@@ -85,7 +85,7 @@ Let's break down some of the common patterns we've just encountered:
   ```
 
 1. We define what should happen for each element when it enters. This breaks into two parts:
-  1. The declaration that is **not** tied to the data:
+  * The declaration that is **not** tied to the data:
 
     ```javascript
       .enter()
@@ -95,7 +95,7 @@ Let's break down some of the common patterns we've just encountered:
         .attr("r", r)
     ```
 
-  1. And the declaration that **is** tied to the data:
+  * And the declaration that **is** tied to the data:
 
     ```javascript:
       .attr("cx", function(d) {
