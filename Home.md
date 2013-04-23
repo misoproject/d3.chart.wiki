@@ -21,7 +21,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 
 ### Usage
 
-* [Overview & Background](wiki/overview)
+* [Sample Walkthrough](wiki/examples)
 * [Quick Start](wiki/quickstart)
 * Chart
   * [Overview](wiki/chart-overview) 
@@ -34,7 +34,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 * Events:
   * [Lifecycle Events](wiki/lifecycle-events)
   * [Chart Events](wiki/chart-events)
-* [Examples](wiki/examples)
+
 
 ### Contribution
 
