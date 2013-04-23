@@ -39,7 +39,6 @@ circles.selectAll("circle")
     .attr("cx", function(d) {
       return xScale(d);
     });
-
 ```
 
 The above chart renders red circles along the x axis, where the value of each datum dictates where the circle falls along a spectrum. 
@@ -297,7 +296,6 @@ Conveniently **d3.chart** offers facilities that force that separation - allowin
 1. Your reusable chart is now ready. You can initialize your chart!
 
   ```javascript
-
   var data = [1,3,4,6,10];
 
   var chart = d3.select("#vis")
