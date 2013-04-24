@@ -41,3 +41,24 @@ function draw(data, color) {
 
 draw([2,4,7,8,9,12,14,15,18], "blue");
 ```
+
+Several things are happening as part of that code:
+
+1. When the `draw` function is called, existing elements will be painted the color we pass the draw method (in our example, <span style="color:blue;"><b>blue</b></span>.)
+
+2. Then new elements will be created as circles, with their radius set to 3 and their fill set to <span style="color:green;"><b>green</b></span>.
+
+3. The updated elements AND the new elements get positioned at 10 on the `y` axis and at their value * 10 on the `x` axis.
+
+4. Elements that are no longer in the data are colored <span style="color:grey;"><b>grey</b></span> and their radius is made small.
+
+When we call the above draw method the second time with a different data array like so:
+
+```javascript
+draw([1,2,4,5,6,7,8,9,20,21], "blue");
+```
+
+The result clearly shows the above 4 steps:
+
+![circles](images/lifecycle_2.jpg)
+
