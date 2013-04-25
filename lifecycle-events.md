@@ -68,17 +68,20 @@ Let's step through what is happening in that first and second call:
   <THEAD>
     <tr>
       <td>
+        State of Data Elements
+      </td>
+      <td>
         Code Run
       </td>
       <td>
         Which parts of `draw` are called?
       </td>
-      <td>
-        State of Data Elements
-      </td>
     </tr>
   </THEAD>
   <tr>
+    <td>
+      <img src="images/data_1.jpg" alt="data1">
+    </td>
     <td>
       ```javascript
       var chart = d3.select("#vis").append("svg");
@@ -90,12 +93,12 @@ Let's step through what is happening in that first and second call:
       ```
     </td>
     <td> None. We just defined it. </td>
-    <td>
-      <img src="images/data_1.jpg" alt="data1">
-    </td>
   </tr>
 
   <tr>
+    <td>
+       <img src="images/data_2.jpg" alt="data2">
+    </td>
     <td>
       ```javascript
       draw([2,4,7,8,9,12,14,15,18], "blue");
@@ -116,9 +119,6 @@ Let's step through what is happening in that first and second call:
             return d*10;
           });
       ```
-    </td>
-    <td>
-       <img src="images/data_2.jpg" alt="data2">
     </td>
   </tr>
 </table>
