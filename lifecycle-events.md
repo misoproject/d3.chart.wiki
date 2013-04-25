@@ -91,7 +91,7 @@ Let's step through what is happening in that first and second call:
     </td>
     <td> None. We just defined it. </td>
     <td>
-      ![circles](images/data_1.jpg)
+      <img src="images/data_1.jpg" alt="data1">
     </td>
   </tr>
 
@@ -118,7 +118,7 @@ Let's step through what is happening in that first and second call:
       ```
     </td>
     <td>
-       ![circles](images/data_1.jpg)
+       <img src="images/data_2.jpg" alt="data2">
     </td>
   </tr>
 </table>
