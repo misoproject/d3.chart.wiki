@@ -88,7 +88,8 @@ Let's step through what is happening in that first and second call:
       var circles = chart.selectAll("circle");
 
       function draw(data, color) {
-        // internal definition of draw removed for brevity.
+        // internal definition of draw 
+        // removed for brevity.
       }
       ```
     </td>
