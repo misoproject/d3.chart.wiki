@@ -131,6 +131,9 @@ Let's step through what is happening in that first and second call:
        <img src="images/data_3.jpg" alt="data3">
     </td>
     <td>
+      ```javascript  
+      draw([1,2,4,5,6,7,8,9,20,21], "blue");
+      ```
     </td>
     <td>
       ```javascript
