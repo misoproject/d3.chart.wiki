@@ -62,7 +62,7 @@ The result clearly shows the above 4 steps:
 
 ![circles](images/lifecycle_2.jpg)
 
-Let's step through what is happening in that first and second call:
+You can see the live code in this [jsBin](http://jsbin.com/onevul/2/edit), but let's step through what is happening in that first and second call:
 
 <table>
   <THEAD>
