@@ -104,8 +104,10 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      draw([2,4,7,8,9,12,14,15,18], 
-        "blue");
+      draw(
+        [2,4,7,8,9,12,14,15,18], 
+        "blue"
+      );
       ```
     </td>
     <td>
@@ -132,7 +134,10 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript  
-      draw([1,2,4,5,6,7,8,9,20,21], "blue");
+      draw(
+        [1,2,4,5,6,7,8,9,20,21], 
+        "blue"
+      );
       ```
     </td>
     <td>
