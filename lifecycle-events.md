@@ -122,4 +122,76 @@ Let's step through what is happening in that first and second call:
       ```
     </td>
   </tr>
+
+  <tr>
+    <td>
+       <img src="images/data_3.jpg" alt="data3">
+    </td>
+    <td>
+    </td>
+    <td>
+      ```javascript
+      // UPDATE existing circles from previous  
+      // run. color them blue.
+      circles.style("fill", color)
+        .attr("r", 5);
+      ```
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+       <img src="images/data_4.jpg" alt="data4">
+    </td>
+    <td>
+    </td>
+    <td>
+      ```javascript
+      // ENTER render new circles with appropriate 
+      // dimensions at the right place.
+        circles.enter()
+          .insert("circle")
+          .attr("r", 3)
+          .style("fill", "green");
+      ```
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+       <img src="images/data_5.jpg" alt="data5">
+    </td>
+    <td>
+    </td>
+    <td>
+      ```javascript
+      // MERGE - both existing and new circles are now
+      // merged - set their y position and x position
+      // in case they moved
+      circles
+        .attr("cy", 10)
+        .attr("cx", function(d) { 
+          return d*10;
+        });
+      ```
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+       <img src="images/data_6.jpg" alt="data6">
+    </td>
+    <td>
+    </td>
+    <td>
+      ```javascript
+      // EXIT - for data that is no longer
+      // color its circles a grey and make it
+      // smaller.
+      circles.exit()
+        .style("fill", "grey")
+        .attr("r", 2);
+      ```
+    </td>
+  </tr>
 </table>
