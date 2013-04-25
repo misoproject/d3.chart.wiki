@@ -68,7 +68,10 @@ Let's step through what is happening in that first and second call:
   <THEAD>
     <tr>
       <td>
-        Code Executed
+        Code Run
+      </td>
+      <td>
+        Which parts of `draw` are called?
       </td>
       <td>
         State of Data Elements
@@ -86,8 +89,9 @@ Let's step through what is happening in that first and second call:
       }
       ```
     </td>
+    <td> None. We just defined it. </td>
     <td>
-      <table><td>2</td><td>4</td><td>7</td><td>8</td><td>9</td><td>12</td><td>14</td><td>15</td><td>18</td></table>
+      ![circles](images/data_1.jpg)
     </td>
   </tr>
 
@@ -98,7 +102,23 @@ Let's step through what is happening in that first and second call:
       ```
     </td>
     <td>
-       <table><td><span style="color:green;">2</span></td><td><span style="color:green;">4</span></td><td><span style="color:green;">7</span></td><td><span style="color:green;">8</span></td><td><span style="color:green;">9</span></td><td><span style="color:green;">12</span></td><td><span style="color:green;">14</span></td><td><span style="color:green;">15</span></td><td><span style="color:green;">18</span></td></table>
+      ```javascript
+        // ENTER
+        circles.enter()
+          .insert("circle")
+          .attr("r", 3)
+          .style("fill", "green");
+
+        // MERGE
+        circles
+          .attr("cy", 10)
+          .attr("cx", function(d) { 
+            return d*10;
+          });
+      ```
+    </td>
+    <td>
+       ![circles](images/data_1.jpg)
     </td>
   </tr>
 </table>
