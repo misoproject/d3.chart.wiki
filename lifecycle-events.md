@@ -84,12 +84,14 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      var chart = d3.select("#vis").append("svg");
-      var circles = chart.selectAll("circle");
+      var chart = d3.select("#vis")
+        .append("svg");
+      var circles = chart
+        .selectAll("circle");
 
       function draw(data, color) {
-        // internal definition of draw 
-        // removed for brevity.
+        // internal definition of  
+        // draw removed for brevity.
       }
       ```
     </td>
@@ -102,7 +104,8 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      draw([2,4,7,8,9,12,14,15,18], "blue");
+      draw([2,4,7,8,9,12,14,15,18], 
+        "blue");
       ```
     </td>
     <td>
@@ -131,8 +134,8 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      // UPDATE existing circles from previous  
-      // run. color them blue.
+      // UPDATE existing circles from   
+      // previous run. color them blue.
       circles.style("fill", color)
         .attr("r", 5);
       ```
@@ -147,12 +150,13 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      // ENTER render new circles with appropriate 
-      // dimensions at the right place.
-        circles.enter()
-          .insert("circle")
-          .attr("r", 3)
-          .style("fill", "green");
+      // ENTER render new circles with  
+      // appropriate dimensions at the 
+      // right place.
+      circles.enter()
+        .insert("circle")
+        .attr("r", 3)
+        .style("fill", "green");
       ```
     </td>
   </tr>
@@ -165,8 +169,9 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      // MERGE - both existing and new circles are now
-      // merged - set their y position and x position
+      // MERGE - both existing and new 
+      // circles are now merged - set 
+      // their y position and x position
       // in case they moved
       circles
         .attr("cy", 10)
@@ -185,9 +190,9 @@ Let's step through what is happening in that first and second call:
     </td>
     <td>
       ```javascript
-      // EXIT - for data that is no longer
-      // color its circles a grey and make it
-      // smaller.
+      // EXIT - for data that is 
+      // no longer color its circles
+      // a grey and make it smaller.
       circles.exit()
         .style("fill", "grey")
         .attr("r", 2);
