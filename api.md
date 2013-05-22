@@ -656,7 +656,7 @@ d3.chart("MyChart", {
 ```
 <hr>
 
-### `<instance>.on(eventName, handler)`
+### `<instance>.on(eventName, handler, options)`
 
 **Description:**
 
@@ -668,6 +668,9 @@ Allows binding of callbacks to lifecycle events. Note that you can **only** bind
 
 * `eventName` - <string> The name of the lifecycle event to bind to. Allowed events are: `enter`, `update`, `exit`, `enter:transition`, `update:transition` and `exit:transition`.
 * `handler` - <function> The callback to execute when the event type is trigered. Note that you can't directly overwrite the context of this handler. It's important that the context be set by the binding because it is going to be the selection upon which you would operate.
+* `options` - <object> An object containing optional arguments. Optional arguments include:
+  * `chart` - The chart that should be the returned when a callback references `this.chart()`. This is particularly useful when building a single chart that is a combination of several through mixins.
+
 
 **Uses:**
 
