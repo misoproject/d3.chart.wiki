@@ -81,7 +81,9 @@ d3.chart("CirclesChart").extend("RedCirclesChart", {
 On the other hand there are **chart** specific events. They are primarily useful to notify 
 other components on your page about what is happening in your chart. For example
 if a user clicked on an element of your chart, you might want to notify any potential
-listeners that a selection occured. For example:
+listeners that a selection occured. 
+
+For example (see [jsBin](http://jsbin.com/ecinob/1)):
 
 ```javascript
 d3.chart("CircleChart", {
