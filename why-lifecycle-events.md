@@ -62,6 +62,10 @@ d3.chart("CircleChart", {
 
 Now, we want to create a chart where the circles are blue. That's pretty easy to do:
 
+<img src="images/layers.sample2.png" alt="layers sample 2">
+
+See live: [jsBin](http://jsbin.com/ekoyaj/1/)
+
 ```javascript
 d3.chart("CircleChart").extend("BlueCircleChart", {
   initialize: function() {
@@ -87,6 +91,8 @@ its own functionality through the lifecycle event.
 
 If you wanted to add functionality that did not exist in the previous chart (such as
 animating the entering circles,) that's easy enough to do too:
+
+See live: [jsBin](http://jsbin.com/ebilig/2/)
 
 ```javascript
 d3.chart("CircleChart").extend("BlueCircleChart", {
