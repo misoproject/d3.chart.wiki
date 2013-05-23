@@ -35,7 +35,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 * Events:
   * [Lifecycle Events](wiki/lifecycle-events)
   * [Chart Events](wiki/chart-events)
-
+* [Frequently Asked Questions](wiki/faq)
 
 ### Contribution
 
