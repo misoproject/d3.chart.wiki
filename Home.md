@@ -21,7 +21,7 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 
 ### Usage
 
-* [Quickstart](wiki/examples) - Walk through the structure of a standard d3 chart and see how to convert it to a d3.chart!
+* [Quickstart](wiki/quickstart) - Walk through the structure of a standard d3 chart and see how to convert it to a d3.chart!
 * Chart
   * [Overview](wiki/chart-overview) 
   * [Defining](wiki/chart-create)
