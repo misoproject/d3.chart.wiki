@@ -1,1 +1,26 @@
 ## Development Instructions
+
+To contribute any patches, you may want to:
+
+1. make sure you have `grunt` installed (see the [grunt website](http://gruntjs.com) for instructions.)
+2. run `npm install` inside the d3.chart root folder
+
+### Building d3.chart
+
+Run `grunt` to create builds of d3.chart for the `dist/` folder.
+
+### Linting 
+
+While you write your code, run `grunt watch` to continuously lint it for errors and warnings.
+
+### Testing d3.chart
+
+Open in a browser the `test/index.html` file. Make sure all tests are passing.
+
+### Confirming bugs
+
+If you encounter a bug, please submit a ticket with a jsFiddle replicating it.
+
+### Code style guidlines
+
+The project uses tabs & 80 character lines.
