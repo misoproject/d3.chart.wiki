@@ -27,6 +27,8 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
   * [Defining](wiki/chart-create)
   * [Using](wiki/chart-use)
   * [Passing Data](wiki/chart-data)
+  * [Extending](wiki/chart-extend)
+  * [Mixins](wiki/chart-mixin)
 * Layers
 	* [Overview](wiki/layers-overview)
 	* [Adding](wiki/layers-adding)
