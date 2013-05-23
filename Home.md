@@ -43,6 +43,6 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 
 ### Existing Charts
 
-As charts are created, if they match the requirements defined in the chart contribution guidelines, we will gladly list them here.
+As charts are created, if they match the requirements defined in the [Chart Contribution Guidelines](wiki/chart-contribution), we will list them here.
 
 Watch this space for future chart listing.
