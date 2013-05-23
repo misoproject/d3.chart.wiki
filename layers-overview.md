@@ -22,7 +22,7 @@ A layer can only bind data once to a single type of element.
 
 ### How does a layer compare to d3?
 
-Take for example ([jsBin](http://jsbin.com/ebilig/1)) the following d3 chart that renders 
+Take for example ([jsBin](http://jsbin.com/ebilig/3/)) the following d3 chart that renders 
 red circles along an x-axis and adds labels above the circles with the value being drawn 
 like so:
 
