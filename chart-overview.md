@@ -53,7 +53,7 @@ d3.chart("RoundBarChart").extend("SquareBarChart", {
 });
 ```
 
-Read more about [extending charts](wiki/chart-extend) and [mixining in charts](wiki/chart-mixin).
+Read more about [extending charts](chart-extend) and [mixining in charts](chart-mixin).
 
 ### Layers
 
