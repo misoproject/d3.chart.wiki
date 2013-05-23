@@ -1,4 +1,4 @@
-## Lifecycle Events
+## Lifecycle Events - What are they?
 
 The term 'lifecycle events' is used to describe what are otherwise known as joins in d3. Specifically, when new data is added to your visualization, existing data is updated or data is removed, those are lifecycle events.
 
