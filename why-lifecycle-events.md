@@ -5,7 +5,7 @@ Consider the following example:
 
 We create a chart that creates red circles along the x-axis and adds labels to them above the circles like so:
 
-![circles](images/lifecycle_1.jpg)
+<img src="images/layers.sample1.png" alt="layers sample 1">
 
 We define a chart to create the above layout:
 
