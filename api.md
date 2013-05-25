@@ -42,7 +42,7 @@
 #### Instance Methods:
 
 * [[&lt;instance&gt;.draw|api#instancedraw]]
-* [[&lt;instance&gt;.chart|api#instancechart]]
+* [[&lt;selection&gt;.chart|api#selectionchart]]
 * [[&lt;instance&gt;.on|api#instanceoneventname-handler]]
 * [[&lt;instance&gt;.off|api#instanceoffeventname-handler]]
 * [[&lt;instance&gt;.dataBind|api#instancedatabinddata]]
