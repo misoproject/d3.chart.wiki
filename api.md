@@ -618,11 +618,11 @@ layer.draw([1,2,3]);
 
 <hr>
 
-### `<instance>.chart()`
+### `<selection>.chart()`
 
 **Description:**
 
-Returns the chart with which the layer is associated. This is most useful inside of the dataBind method where the default context is set to the layer selection (on which you can call this `chart` method.) See example for more details.
+Returns the chart with which the layer is associated. This is most useful inside of the `dataBind`, `insert` and any lifecycle event callback methods where the default context is set to the layer selection (on which you can call this `chart` method.) See example for more details.
 
 **Uses:**
 
