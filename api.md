@@ -355,7 +355,7 @@ Defines a new layer on a chart or returns a reference to the selection correspon
 
 **Parameters:**
 
-* `name` - <string> Name of event to unbind. Optional.
+* `name` - <string> Name of layer. Optional.
 * `selection` - <selection> The d3 selection that will be made into a layer.
 * `options` - <object> The specific options available during layer creation:
   * `events` - <object> An object specifying [lifecycle events](wiki/lifecycle-events). Keys are the event names and the values are the callbacks.
