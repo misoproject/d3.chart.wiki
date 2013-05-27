@@ -35,10 +35,6 @@
 
 * [[&lt;selection&gt;.layer|api#selectionlayeroptions]]
 
-#### Instance Properties:
-
-* [[&lt;instance&gt;.base|api#instancebase]]
-
 #### Instance Methods:
 
 * [[&lt;instance&gt;.draw|api#instancedraw]]
@@ -550,36 +546,6 @@ var layer = d3.select("#vis")
 
 // render the layer  
 layer.draw([1,2,3]);
-```
-
-<hr>
-
-### `<instance>.base`
-
-**Description:**
-
-The d3 selection onto which the layer was created.
-
-**Uses:**
-
-For example:
-
-```javascript
-// define a layer
-var layerBase = d3.select("#vis")
-  .append("svg");
-var layer = layerBase
-  .layer({
-    dataBind: function(data){
-      return this.selectAll("rect")
-        .data(data);
-    },
-    insert: function() {
-      return this.append("rect");
-    }
-  });
-
-// At this point layer.base === layerBase.
 ```
 
 <hr>
