@@ -27,7 +27,7 @@
 * [[&lt;instance&gt;.layer|api#instancelayername-selection-options]]
 * [[&lt;instance&gt;.draw|api#instancedrawdata]]
 * [[&lt;instance&gt;.transform|api#instancetransformdata]]
-* [[&lt;instance&gt;.mixin|api#instancemixinselection-charttype]]
+* [[&lt;instance&gt;.mixin|api#instancemixincharttype-selection]]
 
 ### Layer
 
@@ -474,7 +474,7 @@ chart.transform({ values : [1,2,3] }); // results in [1,2,3].
 
 <hr>
 
-### `<instance>.mixin(selection, chartType)`
+### `<instance>.mixin(chartType, selection)`
 
 **Description:**
 
@@ -485,8 +485,8 @@ Allows adding an instance of a chart onto an instance of another. See an example
 
 **Parameters:**
 
-* `selection` - <selection> The d3 selection that will be used to create the new chart type.
 * `chartType` - <string> The name of the chart type that will be initilized.
+* `selection` - <selection> The d3 selection that will be used to create the new chart type.
 
 **Uses:**
 
@@ -511,7 +511,7 @@ var chart1 = d3.select("#vis")
 // of the other chart. Note we are using the original `base`
 // of the first chart and adding a region to it that is specific
 // to the new chart. This is not required - it can be a new selection.
-chart1.mixin(chart1.base.append("g"), "MyOtherChart");
+chart1.mixin("MyOtherChart", chart1.base.append("g"));
 ```
 
 <hr>
@@ -791,5 +791,4 @@ The layer functionality that will be called on each entered element from the bou
 **Uses:**
 
 See layer creation to see how `insert` is defined. Because it is not to be called directly, no example is provided.
-
 
