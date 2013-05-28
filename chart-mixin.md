@@ -6,3 +6,5 @@ Using the `mixin` api allows you to mix charts together to create new charts. Im
 2. one that paints text labels along an x axis
 
 You could combine those two to produce a single chart that renders rectangles with labels on them.
+
+![mixins](images/mixins.gif)
