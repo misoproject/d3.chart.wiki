@@ -99,7 +99,7 @@ circles.selectAll("circle")
 
 * And the declaration that **is** tied to the data:
 
-```javascript:
+```javascript
 .attr("cx", function(d) {
     return xScale(d);
   });
