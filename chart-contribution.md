@@ -2,7 +2,7 @@
 
 If you're creating charts that you wish to publish, there are only two requirements:
 
-* Name your chart repo in the following format: `d3.chart.*`. For example: `d3.chart.barchard`.
+* Name your chart repo in the following format: `d3.chart.*`. For example: `d3.chart.barchart`.
 * Make sure your `package.json` contains the a `d3.chart` property with a `version` property set to the version of d3.chart your chart was built to work with:
 
 ```json
