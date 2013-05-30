@@ -1,6 +1,6 @@
 ## Chart: Overview
 
-One can define custon *d3.chart*s that can then also be extended and mixed into other charts. 
+One can define custom *d3.chart*s that can then also be extended and mixed into other charts. 
 A definition of such a chart can then be instantiated multiple times.
 
 For example, creating a basic chart definition like so:
