@@ -105,7 +105,7 @@ circles.selectAll("circle")
   });
 ```
 
-Naturally this is a very basic example. There are facilities we haven't explored, such as other lifecycle events or the reusable chart pattern [TODO: link to bostock's article]. Having said that, this structure is the backbone of most d3-based charts.
+Naturally this is a very basic example. There are facilities we haven't explored, such as other lifecycle events or the [reusable chart pattern](http://bost.ocks.org/mike/chart/). Having said that, this structure is the backbone of most d3-based charts.
 
 ### Using `d3.chart` By Example
 
