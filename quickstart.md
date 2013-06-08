@@ -5,7 +5,7 @@ TODO: Link to mike's article
 
 ### Basic d3 chart structure
 
-`d3.js` charts have a very predictable structure, regardless of their complexity. **d3.chart** was built on top of those predictable patterns in order to separate the into logical units. 
+`d3.js` charts have a very predictable structure, regardless of their complexity. **d3.chart** was built on top of those predictable patterns in order to separate the chart into logical units. 
 
 Take for example the following basic d3 chart.
 This chart renders red circles along the x axis, where the value of each datum dictates where the circle falls along a spectrum. 
