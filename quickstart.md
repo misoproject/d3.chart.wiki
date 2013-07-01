@@ -238,6 +238,8 @@ d3.chart("Circles", {
       },
       insert: function() {
         var chart = this.chart();
+        // update the range of the xScale
+        chart.xScale.range([5, chart.w-chart.r]);
         
         // setup the elements that were just created
         return this.append("circle")
