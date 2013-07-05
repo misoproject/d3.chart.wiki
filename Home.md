@@ -7,7 +7,7 @@
 * modularity
 * configurability
 
-For more information on how the above goals led to d3.chart, read [@jugglinmike](http://github.com/jugglinmike)'s wonderful post on the [Bocoup](http://bocoup.com) blog [here](TODO://linktopostherewhenitslive).
+For more information on how the above goals led to d3.chart, read [@jugglinmike](http://github.com/jugglinmike)'s wonderful post on the [Bocoup](http://bocoup.com) blog [here](http://weblog.bocoup.com/introducing-d3-chart/).
 
 ## Table of Contents
 
