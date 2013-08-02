@@ -25,7 +25,7 @@ d3.chart("BarChart", {
 One could extend it to create a customized version like so:
 
 ```javascript
-d3.chart("CustomBarChart", {
+d3.chart("BarChart").extend("CustomBarChart", {
   initialize : function() {
     //...
   },
