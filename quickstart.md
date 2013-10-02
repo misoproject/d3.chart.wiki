@@ -1,7 +1,7 @@
 In this guide, we will walk through a standard way to write d3 chart, and convert it into a d3.chart reusable chart.
 
 For an in depth overview of the reasoning behind **d3.chart** see the following article by @jugglinmike:
-TODO: Link to mike's article
+[Exploring Reusability with D3.js](http://weblog.bocoup.com/reusability-with-d3/)
 
 ### Basic d3 chart structure
 
