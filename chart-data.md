@@ -1,6 +1,6 @@
 ## Chart: Passing Data
 
-By default, a chart type never works with a a fixed set of data. The whole point of a d3.chart type is to be flexable and work with any data of the expected format.
+By default, a chart type never works with a a fixed set of data. The whole point of a d3.chart type is to be flexible and work with any data of the expected format.
 
 ### Passing Data
 
