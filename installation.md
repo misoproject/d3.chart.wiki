@@ -13,6 +13,7 @@ You can download d3.chart from the from here:
 You can download the latest version of d3 here: [http://d3js.org](http://d3js.org/)
 
 ```html
+<meta charset="utf-8">
 <!-- Dependencies. -->
 <script src="scripts/lib/d3.v3.min.js"></script>
 

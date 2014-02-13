@@ -1,4 +1,4 @@
-In this guide, we will walk through a standard way to write d3 chart, and convert it into a d3.chart reusable chart.
+In this guide, we will walk through a standard way create d3.js chart, and convert it into a d3.chart reusable chart.
 
 For an in depth overview of the reasoning behind **d3.chart** see the following article by [@jugglinmike](https://twitter.com/jugglinmike):
 [Exploring Reusability with D3.js](http://weblog.bocoup.com/reusability-with-d3/)
@@ -46,8 +46,6 @@ circles.selectAll("circle")
     });
 ```
 
-
-
 Let's break down some of the common patterns we've just encountered:
 
 1) We setup some common values/functions that are used throughout the chart:
@@ -87,17 +85,17 @@ circles.selectAll("circle")
 
 5) We define what should happen for each element when it enters. This breaks into two parts:
   
-* The declaration that is **not** tied to the data:
+* The portion that is **not** data dependent:
 
 ```javascript
 .enter()
   .append("circle")
   .classed("circle", true)
   .style("fill", "red")
-  .attr("r", r)
+  .attr("r", r);
 ```
 
-* And the declaration that **is** tied to the data:
+* The portion that **is** data dependent:
 
 ```javascript
 .attr("cx", function(d) {
@@ -109,9 +107,9 @@ Naturally this is a very basic example. There are facilities we haven't explored
 
 ### Using `d3.chart` By Example
 
-Conveniently **d3.chart** offers facilities that force that separation - allowing a more logical pathway to construct the charts. Let's see how we would define this chart:
+Conveniently **d3.chart** offers facilities that force that separation. Let's see how we would define this chart:
 
-1) Create a chart type:
+1) Create a new chart constructor for our Circles chart. This will be used to create one or more instances of the Circles chart.
 
 ```javascript
 d3.chart("Circles", {
@@ -227,9 +225,10 @@ d3.chart("Circles", {
 
     this.layer("circles", circlesBase, {
       dataBind: function(data) {
-        // update the domain of the xScale since it depends on the data
         var chart = this.chart();
-        chart.xScale.domain([Math.min.apply(null, data), Math.max.apply(null, data)]);
+
+        // update the domain of the xScale since it depends on the data
+        chart.xScale.domain(d3.extent(data));
         
         // return a data bound selection for the passed in data.
         return this.selectAll("circle")
@@ -238,22 +237,25 @@ d3.chart("Circles", {
       },
       insert: function() {
         var chart = this.chart();
-        // update the range of the xScale
-        chart.xScale.range([5, chart.w-chart.r]);
+
+        // update the range of the xScale (account for radius width)
+        // on either side
+        chart.xScale.range([chart.r, chart.w - chart.r]);
         
         // setup the elements that were just created
         return this.append("circle")
-          
-          // setup the non data driven attributes
-       .classed("circle", true)
-         .style("fill", "red")
-         .attr("cy", chart.h/2)
-         .attr("r", chart.r);
+          .classed("circle", true)
+          .style("fill", "red")
+          .attr("cy", chart.h/2)
+          .attr("r", chart.r);
       },
+      
       // setup an enter event for the data as it comes in:
       events: {
         "enter" : function() {
           var chart = this.chart();
+
+          // position newly entering elements
           return this.attr("cx", function(d) {
             return chart.xScale(d);
           });
@@ -305,9 +307,9 @@ var data = [1,3,4,6,10];
 var chart = d3.select("#vis")
   .append("svg")
   .chart("Circles")
-  .width(100)
-  .height(50)
-  .radius(5);
+    .width(100)
+    .height(50)
+    .radius(5);
 
 chart.draw(data);
 ```

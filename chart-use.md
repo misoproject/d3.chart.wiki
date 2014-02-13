@@ -1,6 +1,6 @@
 ## Chart: Use
 
-To use a chart that's already been defined, you can use the `chart` function which is available on any d3 selection once you include d3.chart in your code.
+To use a chart that's already been defined, you can use the `chart` function which is available on any d3 selection once you include the d3.chart library and corresponding chart definition files in your code.
 
 For example: 
 
@@ -25,15 +25,21 @@ var myChart = d3.select("#container")
   .width(110);
 ```
 
-Note that you cannot create a chart on enter selection or on a transition selection.
+Note that you cannot create a new chart from the selection used as the context of a layer's lifecycle event handlers.
 
 ### Drawing with data
 
-Once your chart is initialized, it doesn't actually render until you pass data into it. To do that, you call the `draw` method on the chart instance and pass the corresponding data. For example, given the chart above:
+Once a chart instance exists, it won't be visible until it is drawn with some data. To do that, you call the `draw` method on the chart instance and pass your data. For example, given the chart above, we would render it like so:
 
 ```javascript
 var data = [1,3,24,45];
 myChart.draw(data);
 ```
 
-Note that the data will be passed to all your layers' `dataBind` methods.
+Note that the data will be passed to all your layers' `dataBind` methods, after it goes through the chart's `transform` method, if one was defined by the chart constructor author.
+
+### Complex data
+
+If your chart expects non primitive data (such as arrays of numbers,) then your chart constructor most likely defined a `dataAttrs` property that specifies exactly which attributes each datum should have. When instantiating your chart, you can specify what the mapping between your data and the expected attributes looks like so that the chart knows how to access the your data.
+
+See the [data mapping](wiki/data-attributes) guide for detailed examples of this.

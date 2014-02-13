@@ -1,13 +1,13 @@
 ## d3.chart
 
-*d3.chart* is a small [d3.js](http://d3js.org) framework aimed to provide a way to write reusable charts. More specifically it offers a structure and set of patterns that encourage:
+*d3.chart* is a [d3.js](http://d3js.org)-based framework aimed to provide a way to write reusable charts. More specifically it offers a structure and set of patterns that encourage:
 
 * repeatability
 * reusability
 * modularity
 * configurability
 
-For more information on how the above goals led to d3.chart, read [@jugglinmike](http://github.com/jugglinmike)'s wonderful post on the [Bocoup](http://bocoup.com) blog [here](http://weblog.bocoup.com/introducing-d3-chart/).
+For more information on how the above goals form the foundation of d3.chart, read [@jugglinmike](http://github.com/jugglinmike)'s post on the [Bocoup](http://bocoup.com) blog [here](http://weblog.bocoup.com/introducing-d3-chart/).
 
 ## Table of Contents
 
@@ -17,18 +17,21 @@ For more information on how the above goals led to d3.chart, read [@jugglinmike]
 
 ### API Reference
 
-* [API](wiki/api)
+* [API](wiki/apiv2) - version 0.2
+For the version 0.1.x see our previous API documentation [[here|api]].
 
 ### Usage
 
 * [Quickstart](wiki/quickstart) - Walk through the structure of a standard d3 chart and see how to convert it to a d3.chart!
 * Chart
   * [Overview](wiki/chart-overview) 
-  * [Defining](wiki/chart-create)
+  * Defining
+    - [Basics](wiki/chart-create)
+    - [Data Mapping](wiki/data-attributes)
   * [Using](wiki/chart-use)
   * [Passing Data](wiki/chart-data)
   * [Extending](wiki/chart-extend)
-  * [Mixins](wiki/chart-mixin)
+  * [Composing Multiple Charts](wiki/chart-attach)
 * Layers
 	* [Overview](wiki/layers-overview)
 	* [Adding](wiki/layers-adding)

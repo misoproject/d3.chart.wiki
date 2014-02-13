@@ -1,4 +1,14 @@
-# Chart: Mixins
+# Chart: Composing Multiple Charts
+
+When creating a new d3.chart based chart constructor, you may want to use charts that already exist by composing them together. For example, if one has:
+
+A `BarChart` chart constructor 
+and
+A `PieChart` chart constructor
+
+And you wish to combine them so that each bar in your bar chart has a pie chart at the top of it, you can do so by creating one parent chart that instantiates these appror
+
+
 
 Using the `mixin` api allows you to mix charts together to create new charts. Imagine that you have two charts:
 
