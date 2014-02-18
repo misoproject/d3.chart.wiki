@@ -10,11 +10,11 @@ For API reference for d3.chart v0.1.x, see the previous API spec [[here|api]]
 
 #### Extension
 
-* [[d3.chart(chartType).extend|apiv2#d3chartnameextendname-protoprops-staticprops]]
+* [[d3.chart(chartType).extend|apiv2#d3chartcharttypeextendname-protoprops-staticprops]]
 
 #### Instantiation:
 
-* [[&lt;selection&gt;.chart|apiv2#selectionchartname]]
+* [[&lt;selection&gt;.chart|apiv2#selectionchartchartname]]
 
 #### Instance methods:
 
