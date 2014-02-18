@@ -6,41 +6,41 @@ For API reference for d3.chart v0.1.x, see the previous API spec [[here|api]]
 
 #### Creation: 
 
-* [[d3.chart|api#d3chartname-options]]
+* [[d3.chart|apiv2#d3chartname-options]]
 
 #### Extension
 
-* [[d3.chart(chartType).extend|api#d3chartnameextendname-protoprops-staticprops]]
+* [[d3.chart(chartType).extend|apiv2#d3chartnameextendname-protoprops-staticprops]]
 
 #### Instantiation:
 
-* [[&lt;selection&gt;.chart|api#selectionchartname]]
+* [[&lt;selection&gt;.chart|apiv2#selectionchartname]]
 
 #### Instance methods:
 
-* [[&lt;instance&gt;.trigger|api#instancetriggername]]
-* [[&lt;instance&gt;.on|api#instanceonname-callback-context]]
-* [[&lt;instance&gt;.once|api#instanceoncename-callback-context]]
-* [[&lt;instance&gt;.off|api#instanceoffname-callback-context]]
-* [[&lt;instance&gt;.layer|api#instancelayername-selection-options]]
-* [[&lt;instance&gt;.unlayer|api#instanceunlayername]]
-* [[&lt;instance&gt;.draw|api#instancedrawdata]]
-* [[&lt;instance&gt;.transform|api#instancetransformdata]]
-* [[&lt;instance&gt;.attach|api#instanceattachattachmentname-chart]]
+* [[&lt;instance&gt;.trigger|apiv2#instancetriggername]]
+* [[&lt;instance&gt;.on|apiv2#instanceonname-callback-context]]
+* [[&lt;instance&gt;.once|apiv2#instanceoncename-callback-context]]
+* [[&lt;instance&gt;.off|apiv2#instanceoffname-callback-context]]
+* [[&lt;instance&gt;.layer|apiv2#instancelayername-selection-options]]
+* [[&lt;instance&gt;.unlayer|apiv2#instanceunlayername]]
+* [[&lt;instance&gt;.draw|apiv2#instancedrawdata]]
+* [[&lt;instance&gt;.transform|apiv2#instancetransformdata]]
+* [[&lt;instance&gt;.attach|apiv2#instanceattachattachmentname-chart]]
 
 ### Layer
 
 #### Creation
 
-* [[&lt;selection&gt;.layer|api#selectionlayeroptions]]
+* [[&lt;selection&gt;.layer|apiv2#selectionlayeroptions]]
 
 #### Instance Methods:
 
-* [[&lt;instance&gt;.draw|api#instancedraw]]
-* [[&lt;instance&gt;.on|api#instanceoneventname-handler]]
-* [[&lt;instance&gt;.off|api#instanceoffeventname-handler]]
-* [[&lt;instance&gt;.dataBind|api#instancedatabinddata]]
-* [[&lt;instance&gt;.insert|api#instanceinsert]]
+* [[&lt;instance&gt;.draw|apiv2#instancedraw]]
+* [[&lt;instance&gt;.on|apiv2#instanceoneventname-handler]]
+* [[&lt;instance&gt;.off|apiv2#instanceoffeventname-handler]]
+* [[&lt;instance&gt;.dataBind|apiv2#instancedatabinddata]]
+* [[&lt;instance&gt;.insert|apiv2#instanceinsert]]
 
 <hr>
 
