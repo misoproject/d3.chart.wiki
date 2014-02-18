@@ -18,6 +18,7 @@ For more information on how the above goals form the foundation of d3.chart, rea
 ### API Reference
 
 * [API](wiki/apiv2) - version 0.2
+
 For the version 0.1.x see our previous API documentation [[here|api]].
 
 ### Usage
