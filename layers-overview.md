@@ -2,7 +2,7 @@
 
 ### What is a layer?
 
-A layer in d3.chart is simply a concept that encapsulates a single chain of:
+A layer in d3.chart encapsulates a single chain of:
 
 * binding data to elements
 * inserting new elements
@@ -14,17 +14,14 @@ For example:
 accordance with the data
 * In a treemap, a layer might be the set of rectangles that make up the area of
 the treemap.
-* In a map that has 3 different type of marks, each set of markers might constitute
-a different layer.
+* In a map that has 3 different type of marks, each set of markers might constitute a different layer.
 
-You can have multiple layers all referencing the same data.
+You can have multiple layers all referencing the same data. In fact, by default, each layer will take the data that was returned from the transformed data that the chart was drawn with.
 A layer can only bind data once to a single type of element.
 
 ### How does a layer compare to d3?
 
-Take for example ([jsBin](http://jsbin.com/ebilig/3/)) the following d3 chart that renders 
-red circles along an x-axis and adds labels above the circles with the value being drawn 
-like so:
+Take for example ([jsBin](http://jsbin.com/ebilig/3/)) the following d3 chart that renders red circles along an x-axis and adds labels above the circles with the value being drawn like so:
 
 <img src="images/layers.sample1.png" alt="layers sample 1">
 
@@ -70,15 +67,35 @@ d3.chart("CircleChart", {
     
     // create a circle layer
     this.layer("circles", this.base.append("g"), {
+
+      // make the selection that data should be bound to and bind 
+      // the date to it.
       dataBind: function(data) {
         return this.selectAll("circle")
           .data(data);
       },
       insert: function() {
+        // return a new selection insertion. 
         return this.insert("circle")
           .attr("cy", 100)
           .attr("r", 4)
           .style("fill", "red");
+      },
+      events: {
+        // when new data come in, put it through the
+        // enter callback, positioning the circles according to
+        // the data points
+        "enter": function() {
+          this.attr("cx", function(d) { 
+            return d; 
+          });
+        },
+
+        // when data points are removed, remove the corresponding
+        // selected elements.
+        "exit": function() {
+          this.remove();
+        }
       }
     });
 
@@ -93,29 +110,32 @@ d3.chart("CircleChart", {
           .attr("y", 90)
           .style("font-size", 8)
           .style("text-anchor", "middle");
-      }
-    });
-    
-    // when new elements come in, put them through the
-    // enter callback, positioning them appropriatly
-    this.layer("circles").on("enter", function() {
-      return this.attr("cx", function(d) { 
-        return d; 
-      });
-    });
+      },
+      events: {
 
-    this.layer("labels").on("enter", function() {
-      return this.attr("x", function(d){ 
-        return d; 
-      }).text(function(d) { 
-        return d; 
-      });
+        // for new data points, position the labels along the
+        // data value on the x axis and set their text content
+        // to the value itself.
+        "enter": function() {
+          return this.attr("x", function(d){ 
+            return d; 
+          }).text(function(d) { 
+            return d; 
+          });
+        },
+
+        // when data points are removed, remove the corresponding
+        // selected elements.
+        "exit": function() {
+          this.remove();
+        }
+      }
     });
   }
 });
 
 var data = [10,30,40,50,70,80,120];
-var chart = d3.select("#test")
+var chart = d3.select("#vis")
   .append("svg")
   .style("width", 200)
   .style("height", 200)

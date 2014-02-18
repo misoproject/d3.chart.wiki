@@ -8,7 +8,7 @@ A `PieChart` chart constructor
 
 And you wish to combine them so that each bar in your bar chart has a pie chart at the top of it, you can do so by creating one parent chart that instantiates these appror
 
-
+======= STOPPPED HERE =======
 
 Using the `mixin` api allows you to mix charts together to create new charts. Imagine that you have two charts:
 

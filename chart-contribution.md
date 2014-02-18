@@ -15,10 +15,8 @@ If you're creating charts that you wish to publish, there are only two requireme
 
 When your chart is ready, submit it here for us to list:
 http://misoproject.com/d3-chart/charts.html
-(Eventually we will pull these automatically.)
 
-If you want some help getting started, take a look at our d3.chart.template repo:
-[https://github.com/misoproject/d3.chart.template](https://github.com/misoproject/d3.chart.template)
+If you want some help getting started, take a look at our d3.chart.template repo: [https://github.com/misoproject/d3.chart.template](https://github.com/misoproject/d3.chart.template)
 
 To get started, clone the template: 
 

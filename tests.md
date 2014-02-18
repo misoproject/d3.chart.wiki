@@ -10,12 +10,12 @@ Tests are located in the `test/tests/*.js` directory.
 
 ### Running the tests:
 
+Run `grunt` or `grunt test` or
 Open the `test/index.html` file in your browser to run the tests.
 
 ### Writing new tests:
 
-When submitting a pull request for a new feature/bug report, please add a corresponding
-test to allow us to verify the issue and your fix. A few rules about the tests:
+When submitting a pull request for a new feature/bug report, please add a corresponding test to allow us to verify the issue and your fix. A few rules about the tests:
 
 0. Do write tests to accompany your pull request.
 1. Do not test internal API.

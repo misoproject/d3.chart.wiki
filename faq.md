@@ -2,8 +2,7 @@
 
 #### How do I access the chart again once I'm inside a lifecycle event callback?
 
-There are two ways you can do it in. The context of a lifecycle event is a d3 selection
-but it has been ammended to give you access to the chart it belongs to. You can access it
+There are two ways you can do it in. The context of a lifecycle event is a d3 selection but it has been ammended to give you access to the chart it belongs to. You can access it
 like so:
 
 ```javascript
@@ -15,7 +14,7 @@ d3.chart("Circles", {
       var chart = this.chart();
 
       // get the fill
-      return this.style("fill", chart.fill());
+      this.style("fill", chart.fill());
     });
   },
   
@@ -25,6 +24,7 @@ d3.chart("Circles", {
       return this.currentFill;
     }
     this.currentFill = newFill;
+    return this;
   }
 });
 ```
@@ -44,7 +44,7 @@ d3.chart("CirclesChart").extend("CustomColorCirclesChart", {
 
       // get the fill, note we're using the chart
       // variable defined above outside this function.
-      return this.style("fill", chart.fill());
+      this.style("fill", chart.fill());
     });
   },
   
@@ -54,6 +54,7 @@ d3.chart("CirclesChart").extend("CustomColorCirclesChart", {
       return this.currentFill;
     }
     this.currentFill = newFill;
+    return this;
   }
 });
 ```
@@ -62,8 +63,7 @@ d3.chart("CirclesChart").extend("CustomColorCirclesChart", {
 
 Yes. There are.
 
-Lifecycle events are **layer** specific. Each layer has its own set of behaviors
-and as such you can hook into each layer individually using lifecycle events like so:
+Lifecycle events are **layer** specific. A layer lifecycle event specifies the different state a datum can be in: new (entering), removed (exiting), pre-existing (update) and currently staged (merged - new and updated.) You can hook into each layer individually using lifecycle events like so:
 
 ```javascript
 d3.chart("CirclesChart").extend("RedCirclesChart", {
@@ -72,16 +72,13 @@ d3.chart("CirclesChart").extend("RedCirclesChart", {
     // hook into the enter event and change the
     // entering circles' color to red.
     this.layer("circle").on("enter", function() {
-      return this.style("fill", "red");
+      this.style("fill", "red");
     });
   }
 });
 ```
 
-On the other hand there are **chart** specific events. They are primarily useful to notify 
-other components on your page about what is happening in your chart. For example
-if a user clicked on an element of your chart, you might want to notify any potential
-listeners that a selection occured. 
+On the other hand there are **chart** specific events. They are primarily useful to notify other components on your page about what is happening in your chart. For example if a user clicked on an element of your chart, you might want to notify any potential listeners that a selection occured. 
 
 For example (see [jsBin](http://jsbin.com/ecinob/1)):
 

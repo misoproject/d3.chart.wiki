@@ -13,16 +13,6 @@ You can bind to a chart event using the `.on` function. The `on` function takes 
 For example:
 
 ```javascript
-d3.chart("ChartType", {
-  width: function(newWidth) {
-    if (arguments.length === 0) {
-      return this.w;
-    }
-    this.w = newWidth;
-    return this;
-  }  
-});
-
 var myChart = d3.select("#container")
   .append("svg")
   .chart("ChartType")

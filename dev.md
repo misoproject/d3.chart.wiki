@@ -15,11 +15,12 @@ While you write your code, run `grunt watch` to continuously lint it for errors 
 
 ### Testing d3.chart
 
-Open in a browser the `test/index.html` file. Make sure all tests are passing.
+Make sure that `grunt test` is passing all the tests. You can also open 
+`test/index.html` in the browser to see the tests results.
 
 ### Confirming bugs
 
-If you encounter a bug, please submit a ticket with a jsFiddle replicating it.
+If you encounter a bug, please submit a ticket with a jsFiddle/jsBin replicating it.
 
 ### Code style guidlines
 

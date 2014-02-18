@@ -34,10 +34,9 @@ For the version 0.1.x see our previous API documentation [[here|api]].
   * [Composing Multiple Charts](wiki/chart-attach)
 * Layers
 	* [Overview](wiki/layers-overview)
-	* [Adding](wiki/layers-adding)
-* Events:
-  * [Lifecycle Events](wiki/lifecycle-events)
-  * [Chart Events](wiki/chart-events)
+  * [Lifecycle Events](wiki/lifecycle-events) 
+	* [Adding Layers](wiki/layers-adding)
+* [Chart Events](wiki/chart-events)
 * [Frequently Asked Questions](wiki/faq)
 
 ### Contribution
@@ -48,6 +47,4 @@ For the version 0.1.x see our previous API documentation [[here|api]].
 
 ### Existing Charts
 
-As charts are created, if they match the requirements defined in the [Chart Contribution Guidelines](wiki/chart-contribution), we will list them here.
-
-Watch this space for future chart listing.
+As charts are created, if they match the requirements defined in the [Chart Contribution Guidelines](wiki/chart-contribution), we will list them on the [miso project website](http://misoproject.com/d3-chart/charts.html).
