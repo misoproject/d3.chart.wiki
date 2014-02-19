@@ -26,9 +26,7 @@ For the version 0.1.x see our previous API documentation [[here|api]].
 * [Quickstart](wiki/quickstart) - Walk through the structure of a standard d3 chart and see how to convert it to a d3.chart!
 * Chart
   * [Overview](wiki/chart-overview) 
-  * Defining
-    - [Basics](wiki/chart-create)
-    - [Data Mapping](wiki/data-attributes)
+  * [Creating Charts](wiki/chart-create)
   * [Using](wiki/chart-use)
   * [Passing Data](wiki/chart-data)
   * [Extending](wiki/chart-extend)

@@ -92,8 +92,6 @@ existing chart constructors. Based on the `extend` function defined by
 * `name` - <string> Identifier for the new Chart constructor.
 * `protoProps` - <object> Properties to set on the new chart's prototype.
   d3.chart reserves the following properties:
-  - `dataAttrs` - <Array> A list of strings describing the attributes that
-  the chart requires.
   - `demux` - <function> A method specifying how data should be modified for individually attached charts. Takes two arguments: `attachmentName` and the full data passed to `Chart#draw` (after it was transformed.)
 * `staticProps` - <object> Properties to set on the chart constructor itself.
 

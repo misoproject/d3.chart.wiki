@@ -23,41 +23,6 @@ chart.draw([1,2,3,4,5]);
 
 Note that the chart type name is capitalized. While this is not enforced, we highly recommend this convention because we are effectively creating a "constructor" for a chart and thus following the traditional JavaScript practice of capitalizing our constructor names.
 
-When defining a chart that requires non-primite data, for example arrays of objects who have many properties used for display/positioning, the chart constructor must define a `dataAttrs` property that specifies the properties that should be exposed on each datum, like so:
-
-```javascript
-d3.chart("ChartType", {
-  // the properties that will be used from data
-  // points passed through the `draw` method. Only
-  // required for non-primitive data.
-  dataAttrs: ["value", "name"],
-  
-  initialize: function() {
-
-  }  
-});
-```
-
-Chart consumers then must define a dataMapping that maps their own data property names to the expected ones, if they are different.
-```javascript
-var myChart = d3.select("#container")
-  .append("div#vis")
-  .chart("ChartType", {
-    // specify how your data should map to the chart author's
-    // specification in dataAttrs.
-    dataMapping: {
-      value : function() { return this.v; },
-      name : function() { return this.x; }
-    }
-  });
-
-chart.draw([
-  { x : "A", v: 12 },{ x : "B", v: 132 }
-]);
-```
-
-Data mapping can be disabled by setting `dataMapping` to `false`. See the [data mapping](wiki/data-attributes) guide for more details on data mapping.
-
 #### Adding configuration functions
 
 Any properties & methods you define as part of the second object argument to of `d3.chart` will be available on any chart instance you create. For example:

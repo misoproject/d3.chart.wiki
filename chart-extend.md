@@ -67,8 +67,3 @@ var chart = d3.select("#test")
 
 chart.draw(data);
 ```
-
-## Extending charts with dataAttrs
-
-When extending a chart that has `dataAttrs` already defined, the new `dataAttrs` array will be ammended to include the new `dataAttrs` specified while maintaining the old ones. This is not default behavior for any prototype properties and only works with the `dataAttrs` property.
-
