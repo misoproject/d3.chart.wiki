@@ -480,7 +480,7 @@ chart.layer("bars", barLayer);
 **Descripion:**
 
 Update the chart's representation in the DOM, drawing all of its layers and
-any "attachment" charts (as attached via `Chart#attach`.
+any "attachment" charts (as attached via `Chart#attach`).
 
 **Parameters:**
 
