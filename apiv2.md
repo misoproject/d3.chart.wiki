@@ -419,9 +419,9 @@ d3.chart("MyChart", {
       events: {
         // when new data enters, set its x attribute
         // according to the value of the datum.
-        "enter" : function() {
-          return this.attr("x", function(d) { 
-            return d.value; 
+        enter: function() {
+          this.attr("x", function(d) {
+            return d.value;
           });
         }
       }
@@ -719,7 +719,7 @@ d3.chart("MyChart", {
     // bind to the layer's enter event the setting of the actual
     // position related attribute.
     layer.on("enter", function() {
-      return this.attr("x", function(d) {
+      this.attr("x", function(d) {
         return d.x;
       });
     });
