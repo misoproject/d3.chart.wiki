@@ -338,7 +338,7 @@ chart.off("SomeEvent", callback); // unbines only the SomeEvent callback
 chart.off(undefined, callback);   // unbinds both AnEvent and SomeEvent
 ```
 
-* Calling `.off` with a context will unbind all events for which that the callback will execute with said context. The `name` and `callback` can be provided by are not required.
+* Calling `.off` with a context will unbind all event handlers that have been registered with that context. The `name` and `callback` can be provided but are not required.
 
 ```javascript
 var chart = d3.select("#vis")
@@ -455,7 +455,7 @@ Remove a layer from the chart. Note that this does not hide the layer if it has 
 
 **Returns:**
 
-The layer removed by this operation. This layer can be reattached by calling the `Chart#layer` call.
+The layer removed by this operation. This layer can be reattached by invoking the `Chart#layer` method.
 
 **Uses:**
 
@@ -549,8 +549,8 @@ invoked.
 
 **Parameters:**
 
-* `attachmentName` - <string> Name of the attachment. This does *not* correspond to a chart type but rather is a unique identifier that the chart creator wishes to give to their chart. Can then be used during `demux` to return correct data for chart instance.
-* `chart` - <d3.chart instance> d3.chart to register as a mix in of this chart. When unspecified, this method will return the attachment previously registered with the specified `attachmentName` (if any). 
+* `attachmentName` - <string> Name of the attachment. This does *not* correspond to a chart type but rather is a unique identifier that the chart creator wishes to give to their chart. This name can later be used during `demux` to return correct data for chart instance.
+* `chart` - <d3.chart instance> d3.chart to register as a mix in of this chart. When unspecified, this method will return the attachment previously registered with the specified `attachmentName` (if any).
 
 **Uses:**
 
@@ -606,7 +606,7 @@ Create a new layer on the d3 selection from which it is called.
 
 **Parameters:**
 
-* `options` - <object> Options to be forwarded to `Layer` constructor. Must include `dataBind` and `insert` and most likely `events`. See `Chart#layer` for descriptions of those properties.
+* `options` - <object> Options to be forwarded to `Layer` constructor. Must include `dataBind` and `insert` methods. May also include an `events` property. See `Chart#layer` for descriptions of those properties.
 
 **Uses:**
 
