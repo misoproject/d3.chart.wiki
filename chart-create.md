@@ -18,7 +18,7 @@ var myChart = d3.select("#container")
   .append("div#vis")
   .chart("ChartType");
 
-chart.draw([1,2,3,4,5]);
+myChart.draw([1,2,3,4,5]);
 ```
 
 Note that the chart type name is capitalized. While this is not enforced, we highly recommend this convention because we are effectively creating a "constructor" for a chart and thus following the traditional JavaScript practice of capitalizing our constructor names.
