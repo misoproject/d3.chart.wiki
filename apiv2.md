@@ -751,23 +751,27 @@ supplied, remove *all* handlers from the event.
 For example:
 
 ```javascript
-d3.chart("MyChart", {
-  initialize: function() {
-    // define a new test layer
-    var layer = this.layer("layer1", this.base.append("g"), {
-      dataBind: function(data) {
-        return this.selectAll("rect")
-          .data(data);
-      },
-      insert: function() {
-        return this.append("rect");
-      }
-    });
-    
-    layer.on("enter", this.hoverable);
+function randomColor() {
+  var color = Math.random() > 0.5 ? "red" : "papayawhip";
+  this.style("fill", color);
+}
+var layer = d3.select("body").append("g").layer({
+  dataBind: function(data) {
+    return this.selectAll("rect")
+      .data(data);
   },
-  hoverable: function() {}
+  insert: function() {
+    return this.append("rect");
+  }
 });
+
+// Give a random color to any rectangle that is created within the next 2
+// seconds.
+layer.on("enter", randomColor);
+
+setTimeout(function() {
+  layer.off("enter", randomColor);
+}, 2000);
 ```
 
 <hr>
