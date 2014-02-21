@@ -363,7 +363,7 @@ chart.off(undefined, callback, context);  // unbinds both AnEvent and SomeEvent
 
 **Description:**
 
-Interact with the chart's {@link Layer|layers}.
+Interact with the chart's layers.
 
 If only a `name` is provided, simply return the layer registered to that
 name (if any).
