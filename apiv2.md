@@ -228,7 +228,8 @@ chart.on("SomeEvent", function(arg1, arg2) {
   //react to said event
 });
 
-chart.trigger("SomeEvent", 12, 14);
+chart.trigger("SomeEvent", 12, 14); // => 12,14
+chart.trigger("SomeEvent", 20, 34); // => 20,34
 ```
 <hr>
 
@@ -255,14 +256,14 @@ Example:
 var chart = d3.select("#vis")
   .append("svg")
   .chart("MyChart");
-  
+
 chart.once("SomeEvent", function(arg1, arg2) {
   //react to said event
   console.log(arg1, arg2);
 });
 
 chart.trigger("SomeEvent", 12, 14); // => 12,14
-chart.trigger("SomeEvent", 20, 34); // nothing happens.
+chart.trigger("SomeEvent", 20, 34); // (nothing happens)
 ```
 <hr>
 
