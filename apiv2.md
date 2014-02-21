@@ -671,7 +671,7 @@ var layer = d3.select("#vis")
       return this.append("rect");
     },
     events: {
-      'enter' : function() {
+      enter: function() {
         this.attr("x", function(d) { return d.value; })
       }
     }
