@@ -46,7 +46,7 @@ For API reference for d3.chart v0.1.x, see the previous API spec [[here|api]]
 
 ## Chart
 
-#### `d3.chart(name, options)`
+#### `d3.chart(name, options, staticProps)`
 
 **Description:**
 
@@ -56,7 +56,7 @@ constructor.
 **Parameters:**
 
 * `name` - <string> name If no other arguments are specified, return the previously-created chart with this name.
-* `protoProps` - <object> If specified, this value will be forwarded to `Chart.extend` and used when creating new chart instances.
+* `options` - <object> If specified, this value will be forwarded to `Chart.extend` and used when creating new chart instances.
 * `staticProps` - If specified, this value will be forwarded to `Chart.extend` and used to define properties on the chart constructor function.
 
 **Returns:**
