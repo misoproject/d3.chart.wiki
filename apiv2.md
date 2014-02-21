@@ -207,7 +207,7 @@ Subscribe a callback function to an event triggered on the chart. See `once` to 
 
 **Parameters:**
 
-* `name` - <string>  Name of the event
+* `name` - <string> Name of the event
 * `callback` - <function> Function to be invoked when the event occurs
 * `context` - <object> alue to set as `this` when invoking the `callback`. Defaults to the chart instance. Optional.
 
@@ -223,7 +223,7 @@ Example:
 var chart = d3.select("#vis")
   .append("svg")
   .chart("MyChart");
-  
+
 chart.on("SomeEvent", function(arg1, arg2) {
   //react to said event
 });
@@ -312,7 +312,7 @@ var chart = d3.select("#vis")
 
 chart.on("AnEvent", function() {
   // react to said event
-}); 
+});
 chart.on("SomeEvent", function(arg1, arg2) {
   //react to said event
 });
@@ -330,11 +330,11 @@ var chart = d3.select("#vis")
 var callback = function() {
   // react to event
 };
-chart.on("AnEvent", callback);  
+chart.on("AnEvent", callback);
 chart.on("SomeEvent", callback);
 
 chart.off("SomeEvent", callback); // unbines only the SomeEvent callback
-chart.off(undefined, callback);   //unbinds both AnEvent and SomeEvent
+chart.off(undefined, callback);   // unbinds both AnEvent and SomeEvent
 ```
 
 * Calling `.off` with a context will unbind all events for which that the callback will execute with said context. The `name` and `callback` can be provided by are not required.
@@ -348,12 +348,12 @@ var context = {};
 var callback = function() {
   // react to event
 };
-chart.on("AnEvent", callback, context); 
+chart.on("AnEvent", callback, context);
 chart.on("SomeEvent", callback, context);
 
-chart.off(undefined, undefined, context); //unbinds both AnEvent and SomeEvent
-chart.off("AnEvent", undefined, context);   //unbinds AnEvent
-chart.off(undefined, callback, context);   //unbinds both AnEvent and SomeEvent
+chart.off(undefined, undefined, context); // unbinds both AnEvent and SomeEvent
+chart.off("AnEvent", undefined, context); // unbinds AnEvent
+chart.off(undefined, callback, context);  // unbinds both AnEvent and SomeEvent
 ```
 
 <hr>
@@ -402,7 +402,7 @@ d3.chart("MyChart", {
     var barArea = this.base.append("g")
       .classed("bars", true);
 
-    // create a new layer on the chart    
+    // create a new layer on the chart
     this.layer("bars", barArea, {
       dataBind: function(data) {
         // return a selection & data binding
@@ -436,7 +436,7 @@ d3.chart("MyChart", {
 var chart = d3.select("#vis")
   .append("svg")
   .chart("MyChart");
-  
+
 var barLayer = chart.layer("bars");
 ```
 
@@ -466,7 +466,7 @@ var chart = d3.select("#vis")
 
 // remove layer
 var barLayer = chart.unlayer("bars");
-barLayer.style('display','none');
+barLayer.style("display", "none");
 
 // reattach layer
 chart.layer("bars", barLayer);
@@ -494,7 +494,7 @@ Example:
 var chart = d3.select("#vis")
   .append("svg")
   .chart("MyChart");
-  
+
 var data = [1,2,3,4];
 chart.draw(data);
 ```
@@ -531,8 +531,8 @@ d3.chart("MyChart", {
 var chart = d3.select("#vis")
   .append("svg")
   .chart("MyChart");
-  
-chart.draw({ values : [1,2,3] }); // results in [1,2,3] being passed to the 
+
+chart.draw({ values : [1,2,3] }); // results in [1,2,3] being passed to the
                                   // layers that will utilize the data.
 ```
 
@@ -572,7 +572,7 @@ d3.chart.("SuperChart", {
 
     // initialize a pie chart
     var pie = this.base.append("g").classed("pie", true)
-    .chart("PieChart");
+      .chart("PieChart");
 
     // attach both charts to parent chart
     this.attach("bar", bar);
@@ -625,7 +625,7 @@ var layer = d3.select("#vis")
     }
   });
 
-// render the layer  
+// render the layer
 layer.draw([1,2,3]);
 ```
 
@@ -676,7 +676,7 @@ var layer = d3.select("#vis")
     }
   });
 
-// render the layer  
+// render the layer
 layer.draw([1,2,3]);
 ```
 
@@ -704,7 +704,7 @@ Example:
 ```javascript
 d3.chart("MyChart", {
   initialize: function() {
-  
+
     // define a new test layer
     var layer = this.layer("layer1", this.base.append("g"), {
       dataBind: function(data) {
@@ -715,7 +715,7 @@ d3.chart("MyChart", {
         return this.append("rect");
       }
     });
-    
+
     // bind to the layer's enter event the setting of the actual
     // position related attribute.
     layer.on("enter", function() {
