@@ -209,7 +209,7 @@ Subscribe a callback function to an event triggered on the chart. See `once` to 
 
 * `name` - <string> Name of the event
 * `callback` - <function> Function to be invoked when the event occurs
-* `context` - <object> alue to set as `this` when invoking the `callback`. Defaults to the chart instance. Optional.
+* `context` - <object> value to set as `this` when invoking the `callback`. Defaults to the chart instance. Optional.
 
 **Returns:**
 
