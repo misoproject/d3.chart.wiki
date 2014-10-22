@@ -1,6 +1,6 @@
 ## Lifecycle Events - Which ones are available?
 
-As we saw in the [What are lifecycle events](../what-are-lifecycle-events) guide, there are 4 lifecycle events.
+As we saw in the [What are lifecycle events](what-are-lifecycle-events) guide, there are 4 lifecycle events.
 As soon as data is bound to a selection, the events trigger in the following order:
 
 * `update` - called for all data elements that already exist and are bound
@@ -17,7 +17,7 @@ When defining transitions for the lifecycle events, you can attach to the follow
 
 ### Binding to a lifecycle event
 
-Binding to a lifecycle event happens on a [layer](../layers-overview).
+Binding to a lifecycle event happens on a [layer](layers-overview).
 There are two ways to attach lifecycle events to a layer:
 
 1. During creation of the layer
@@ -87,5 +87,4 @@ d3.chart("CircleChart", {
   }
 });
 ```
-
 
