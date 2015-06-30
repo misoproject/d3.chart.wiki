@@ -9,6 +9,8 @@ To contribute any patches, you may want to:
 
 Run `grunt` to create builds of d3.chart for the `dist/` folder.
 
+**Note: Please do not commit the built files, the d3.chart team will commit a build from your changeset**
+
 ### Linting 
 
 While you write your code, run `grunt watch` to continuously lint it for errors and warnings.
