@@ -795,7 +795,7 @@ implementation is "virtual"--it *must* be overridden by Layer instances.
 
 **Description:**
 
-Invoked by `Layer#draw in order to insert new DOM nodes into this
+Invoked by `Layer#draw` in order to insert new DOM nodes into this
 layer's `base`. This implementation is "virtual"--it *must* be overridden by
 Layer instances.
 
